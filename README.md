@@ -2,7 +2,7 @@
 
 Código de apoio ao manuscrito **Optimizing a scoring function is not the same as
 refining a structure: a random-sampling control in local refinement of protein
-complexes**, destinado ao *Journal of Computer-Aided Molecular Design*.
+complexes**.
 
 O estudo investiga quanto do sucesso do refinamento local vem do algoritmo de
 busca e quanto já é explicado pela região ao redor da pose fornecida e pela
@@ -23,10 +23,7 @@ Foram avaliados 50 complexos proteína-proteína do PPI4DOCK em um desenho fator
 | Inicialização da população | Uniforme: 100 poses aleatórias; com pose inicial (*seeded*): a pose fornecida e 99 poses aleatórias |
 
 As duas regiões são centradas na mesma pose fornecida, com o receptor fixo e
-movimento rígido do parceiro móvel. No experimento fatorial, os identificadores
-históricos `REDUCED`/`reduced` e `FULL`/`expanded` correspondem, respectivamente,
-às regiões estreita e ampla. Ambas descrevem refinamento local de uma orientação
-existente.
+movimento rígido do parceiro móvel.
 
 Cada combinação de complexo, método, extensão e inicialização recebeu uma
 execução, totalizando **600 buscas**, com **7.600 novas avaliações da função
@@ -98,9 +95,6 @@ outros complexos com uma regra calibrada de seleção de resultados da região
 estreita. Esse experimento é separado do fatorial e do controle descritos acima.
 
 ## Conteúdo
-
-Esta cópia preserva o código-fonte existente em 22/11/2026. O resumo científico
-acima acompanha a versão proposta do manuscrito fornecida para esta atualização.
 
 - `src/`: motor DockingPP, aplicação, calibração, avaliação e interface.
 - `scripts/`: coleta, controles, análises e reprodução das execuções.
