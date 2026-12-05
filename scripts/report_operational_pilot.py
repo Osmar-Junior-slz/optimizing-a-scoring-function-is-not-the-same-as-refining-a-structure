@@ -221,7 +221,7 @@ Arquivos existentes ajustados nesta entrega:
 - `application/batch.py` e `adapters/dockingpp_archive_engine.py`: distinguir regimes e encaminhar o orçamento ao motor existente.
 - `application/calibrated_batch.py`: diagnóstico explícito de orçamento diferente do treinamento.
 - `application/training_dataset.py`: impedir mistura de regimes de treinamento.
-- `application/batch_launcher.py`, `cli.py`, `ui/batch_page.py` e `ui/training_page.py`: expor operação e treinamento separados.
+- `application/batch_launcher.py` e `cli.py`: expor operação e treinamento separados.
 - `README.md`: indicar a documentação nova.
 
 Os caminhos de código abreviados acima ficam em `src/docking_confidence`.

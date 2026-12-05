@@ -7,10 +7,8 @@ import sys
 import numpy as np
 import pandas as pd
 import pytest
-from streamlit.testing.v1 import AppTest
 
 from docking_confidence.application.demo import make_demo
-from docking_confidence.application.probability_reporting import DiagnosticOptions, saved_test_diagnostics
 from docking_confidence.application.train import train
 from docking_confidence.application.training_results import load_training_result
 from docking_confidence.audit.manifest import sha256_file
@@ -65,19 +63,6 @@ def _frame():
         "probability": np.tile([0.2, 0.8], 4), "probability_lower": np.tile([0.1, 0.7], 4),
         "in_applicability_domain": True, "accepted_by_locked_policy": np.tile([False, True], 4),
         "runtime_reduced_sec": 1, "runtime_full_sec": 5, "partition": "locked_test"})
-
-
-def test_probability_ui_renders_curves_and_fallback_cost_without_training():
-    diagnostics = saved_test_diagnostics(_frame(), options=DiagnosticOptions(100))
-    app = AppTest.from_string(
-        "import streamlit as st\nfrom docking_confidence.ui.training_page import _render_probability_diagnostics\n"
-        "_render_probability_diagnostics(st.session_state['diagnostics'])")
-    app.session_state["diagnostics"] = diagnostics
-    app.run(timeout=20)
-    assert not app.exception
-    assert len(app.get("vega_lite_chart")) == 4
-    assert "PR-AUC (trapézios)" in app.dataframe[0].value["Métrica"].values
-    assert any("Overhead não medido" in caption.value for caption in app.caption)
 
 
 def test_saved_csv_script_creates_new_retrospective_report_without_training(tmp_path):

@@ -106,6 +106,20 @@ O arquivo interno `factorial_v5.bundle` contém somente fontes/configurações
 históricas usadas pelo motor para preservar a reprodução do estudo. Seus
 arquivos são conferidos por SHA-256 durante o carregamento.
 
+### Escopo dos scripts
+
+Os scripts mantidos incluem coleta e análise fatorial, controle aleatório,
+trajetórias da função objetivo, linhagem da pose inicial e comparações de DockQ
+e colisões antes e depois das buscas. Também permanecem os comandos de
+preparação, validação e empacotamento do experimento secundário de calibração,
+além das verificações de execução e reprodução do motor.
+
+Foram retirados oito utilitários sem chamadas no aplicativo, nos comandos atuais
+ou nos scripts de reprodução mantidos: dois reconstruíam os fontes do motor a
+partir de um ZIP externo; seis executavam diagnósticos exploratórios de pilotos
+antigos. Também foram removidas três páginas antigas sem ligação com a interface
+atual e os testes exclusivos dessas páginas.
+
 Dados moleculares, modelos treinados, registro de exposição dos dados,
 resultados, manuscritos, PDFs, ambientes Python e caches não estão incluídos.
 As análises e predições que dependem desses materiais exigem fornecê-los

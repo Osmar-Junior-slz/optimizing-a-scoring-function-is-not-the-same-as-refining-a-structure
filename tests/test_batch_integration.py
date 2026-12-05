@@ -22,9 +22,3 @@ def test_demo_worker_command_is_explicit_and_never_uses_a_shell(tmp_path: Path):
     assert "--resume-after-cancel" in command
     assert str(tmp_path / "entrada com espaço") in command
     assert str(tmp_path / "saída") in command
-
-
-def test_batch_streamlit_page_imports_without_rendering_widgets():
-    from docking_confidence.ui.batch_page import render_batch_page
-
-    assert callable(render_batch_page)

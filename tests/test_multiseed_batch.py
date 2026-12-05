@@ -10,11 +10,9 @@ from dataclasses import replace
 import json
 from pathlib import Path
 import sys
-from types import SimpleNamespace
 
 import pandas as pd
 import pytest
-from streamlit.testing.v1 import AppTest
 
 from docking_confidence.application.batch import (
     BatchRunSummary, _build_plan, _initial_status, _manifest_for_plan,
@@ -204,39 +202,3 @@ def test_dataset_pairs_distinct_seed_runtimes_without_collapsing_repetitions(mak
         assert (row.runtime_reduced_sec, row.runtime_full_sec) == expected[(row.algorithm, row.seed)]
         assert row.complex_id == "1abc_AB"
         assert row.run_id == f"{row.algorithm}-reduced-seed{row.seed}"
-
-
-def test_existing_ui_passes_seed_count_without_launching_real_worker(tmp_path, monkeypatch):
-    from docking_confidence.ui import batch_page
-    from docking_confidence.io.batch_discovery import discover_ppi4dock
-    from test_batch_discovery import _write_target
-
-    source = tmp_path / "input"
-    _write_target(source)
-    calls = []
-
-    def record_launch(**kwargs):
-        calls.append(kwargs)
-        return SimpleNamespace(pid=123, log_path=tmp_path / "worker.log")
-
-    monkeypatch.setattr(batch_page, "launch_real_batch", record_launch)
-    app = AppTest.from_string("from docking_confidence.ui.batch_page import render_batch_page\nrender_batch_page()")
-    app.session_state["ppi4dock_input_dir"] = str(source)
-    app.session_state["ppi4dock_output_dir"] = str(tmp_path / "output")
-    app.session_state["ppi4dock_validated_report"] = discover_ppi4dock(source)
-    app.run(timeout=20)
-    app.selectbox(key="ppi4dock_real_protocol").set_value("operational_cascade").run(timeout=20)
-    app.multiselect(key="ppi4dock_real_algorithms").set_value(["ag", "pso", "hybrid"])
-    app.number_input(key="ppi4dock_real_seed_start").set_value(1)
-    app.number_input(key="ppi4dock_real_seed_count").set_value(5)
-    assert calls == []
-    next(b for b in app.button if b.label == "Executar pares do artigo").click().run(timeout=20)
-    assert not app.exception
-    assert len(calls) == 1
-    call = calls[0]
-    assert (call["seed_start"], call["seed_count"]) == (1, 5)
-    assert call["protocol"] == "operational_cascade"
-    assert call["algorithms"] == ["ag", "pso", "hybrid"]
-    assert call["confidence_artifact"] is None
-    command = real_batch_command(**call)
-    assert command[command.index("--seed")+1:command.index("--generations")] == ("1", "2", "3", "4", "5")

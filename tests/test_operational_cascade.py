@@ -162,14 +162,3 @@ def test_article_collection_cannot_skip_full_even_with_an_installed_model(tmp_pa
     assert [j.protocol.value for j,_,_ in engine.calls]==["reduced","full"]
     decision=json.loads(next((tmp_path/"output").rglob("confidence_decision.json")).read_text())
     assert decision["reason"]=="article_paired_data_collection"
-
-
-def test_operational_ui_is_available_without_changing_scientific_mode():
-    from streamlit.testing.v1 import AppTest
-    app=AppTest.from_string("from docking_confidence.ui.batch_page import render_batch_page\nrender_batch_page()").run(timeout=30)
-    app.selectbox(key="ppi4dock_real_protocol").set_value("operational_cascade").run(timeout=30)
-    assert not app.exception
-    assert any("5700" in item.value and "7600" in item.value for item in app.info)
-    app.selectbox(key="ppi4dock_real_protocol").set_value("factorial_2x2").run(timeout=30)
-    assert not app.exception
-    assert any("quatro condições" in item.value for item in app.info)
